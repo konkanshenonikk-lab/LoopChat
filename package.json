@@ -1,0 +1,11 @@
+{
+  "name": "loop-engineering-plugin",
+  "version": "2.4.0",
+  "description": "Provider-neutral work and verification loop for AI applications",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./loop_plugin.js",
+  "engines": { "node": ">=18" },
+  "files": ["loop_plugin.js", "LOOP_PROTOCOL.md"],
+  "private": true
+}

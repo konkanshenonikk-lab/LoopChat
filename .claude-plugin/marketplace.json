@@ -1,0 +1,14 @@
+{
+  "name": "loop-engineering-local",
+  "description": "Local Loop Engineering plugin.",
+  "owner": {
+    "name": "Loop Engineering"
+  },
+  "plugins": [
+    {
+      "name": "loop-engineering",
+      "source": "./",
+      "description": "Work through a problem in a bounded loop, verify progress, and keep updates concise."
+    }
+  ]
+}

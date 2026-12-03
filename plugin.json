@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "loop-engineering",
+  "version": "2.4.0",
+  "description": "Work through a problem in a bounded loop, verify progress, and keep updates concise.",
+  "author": { "name": "Loop Engineering" },
+  "license": "Apache-2.0",
+  "keywords": ["problem solving", "verification", "concise responses"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Loop Engineering",
+        "shortDescription": "Solve, check, and retry",
+        "longDescription": "Use a bounded work-and-check loop for multi-step tasks. Address blockers first, retry failed checks, and return the result with concise verification.",
+        "developerName": "Loop Engineering",
+        "category": "Productivity",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": "Use Loop Engineering to work through my problem, verify the result, and keep updates brief."
+      }
+    }
+  }
+}

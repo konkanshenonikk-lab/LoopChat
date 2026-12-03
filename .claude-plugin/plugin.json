@@ -1,0 +1,15 @@
+{
+  "name": "loop-engineering",
+  "version": "2.4.0",
+  "description": "Work through a problem in a bounded loop, verify progress, and keep updates concise.",
+  "author": {
+    "name": "Loop Engineering"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "problem solving",
+    "verification",
+    "concise responses"
+  ],
+  "displayName": "Loop Engineering"
+}

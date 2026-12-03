@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loop Engineering"
+  short_description: "Solve, verify, and retry with brief updates"
+  default_prompt: "Use $loop-engineering to solve my task, verify the result, and keep updates brief."

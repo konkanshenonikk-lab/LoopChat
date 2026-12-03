@@ -1,4 +1,4 @@
-# Loop Engineering v1.0
+# Loop Engineering v2.4
 
 Loop Engineering helps an AI work through a task, check the result, and revise when a check fails. It keeps progress updates brief and returns the result, relevant verification, and any open items.
 

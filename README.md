@@ -100,6 +100,18 @@ Install from the repository or extracted folder with `python -m pip install ".[m
 
 Use the `loop_engineering_system_prompt` prompt, the `loop://protocol` resource, or the `get_loop_protocol` tool. The `verify_loop_status` tool reads legacy footer claims. The connected client applies the protocol using its own model and tools.
 
+## Tests
+
+Run from the repository root.
+
+```text
+python -m unittest discover -s tests -v
+python tests/check_plugin_layout.py -v
+npm test
+```
+
+GitHub Actions also builds the Python distributions, checks the npm tarball, and tests the installed MCP command over stdio with the minimum and latest resolvable MCP SDK versions.
+
 ## License
 
 Loop Engineering is licensed under the Apache License, Version 2.0. [Full license text](LICENSE)

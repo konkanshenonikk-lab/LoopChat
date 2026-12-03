@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+            mcp_requirement: "mcp==2.0.0"
+          - os: windows-latest
+            python: "3.14"
+            mcp_requirement: ""
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run Python and plugin layout tests
+        run: |
+          python -m unittest discover -s tests -v
+          python tests/check_plugin_layout.py -v
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Install the wheel and test MCP over stdio
+        env:
+          MCP_REQUIREMENT: ${{ matrix.mcp_requirement }}
+        run: |
+          python -m venv .mcp-venv
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            mcp_python=.mcp-venv/Scripts/python.exe
+          else
+            mcp_python=.mcp-venv/bin/python
+          fi
+
+          wheels=(dist/*.whl)
+          requirements=()
+          if [[ -n "$MCP_REQUIREMENT" ]]; then
+            requirements+=("$MCP_REQUIREMENT")
+          fi
+          "$mcp_python" -m pip install "${wheels[0]}[mcp]" "${requirements[@]}"
+          "$mcp_python" -m pip check
+          "$mcp_python" -I tests/mcp_smoke.py
+
+  javascript:
+    name: Node.js ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 24]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run JavaScript tests
+        run: npm test
+      - name: Check the npm tarball
+        run: npm pack --pack-destination "$RUNNER_TEMP" --json | node tests/check_npm_package.mjs

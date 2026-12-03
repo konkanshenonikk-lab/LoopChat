@@ -6,6 +6,9 @@
   "license": "Apache-2.0",
   "exports": "./loop_plugin.js",
   "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/loop_plugin.test.js"
+  },
   "files": ["loop_plugin.js", "LOOP_PROTOCOL.md"],
   "private": true
 }

@@ -28,7 +28,17 @@ For a project setup, copy [AGENTS.md](AGENTS.md) for Codex or [CLAUDE.md](projec
 
 ## Use it in other agents
 
-- **Other agents:** Import `skills/loop-engineering` where Agent Skills are supported. Agents that read an `AGENTS.md` file can use the included file alongside `LOOP_PROTOCOL.md`. For Cursor, use the protocol as a project rule. The `.cursorrules` file is included for setups that read it.
+Run this command from the project where you want to use Loop Engineering. The installer fetches the skill directly from GitHub and sets it up for OpenCode. It requires Node.js 22.20 or later.
+
+```bash
+npx skills add konkanshenonikk-lab/RVELoop --skill loop-engineering -a opencode
+```
+
+Replace `opencode` with `gemini-cli` or `github-copilot`, or omit `-a opencode` to choose another agent. [Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+
+In OpenCode, use `@loop-engineering` in your prompt to load the skill.
+
+Agents that read an `AGENTS.md` file can use the included file alongside `LOOP_PROTOCOL.md`. For Cursor, use the protocol as a project rule. The `.cursorrules` file is included for setups that read it.
 
 The protocol defaults to **AUTO**. It uses one work-and-check cycle for simple tasks and up to five for complex tasks. You can ask for **LITE** or **HARDCORE** explicitly. The cycle runs inside the active task.
 

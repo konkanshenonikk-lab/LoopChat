@@ -2,6 +2,19 @@
 
 Loop Engineering helps an AI work through a task, check the result, and revise when a check fails. It keeps progress updates brief and returns the result, relevant verification, and any open items.
 
+[![Verification loop. Set a goal, make a focused change, and check the result. Use the evidence to revise when another attempt is warranted, then report the outcome.](assets/readme/verification-loop.png)](LOOP_PROTOCOL.md)
+
+<details>
+<summary>See what happens when a check fails</summary>
+
+1. The sample task asks the model to add 2, 3, and 7. The first answer is `11`.
+2. The verifier expects `12`, so it requests a retry and passes that feedback to the model.
+3. The next answer is `12`. The verifier accepts it and the runner returns `VERIFIED`.
+
+See the [Python example](#python) or [JavaScript example](#javascript).
+
+</details>
+
 ## Install locally in Codex
 
 Add this GitHub repository as a plugin marketplace. If you're installing from a ZIP, use the absolute path of the extracted folder as the marketplace source.

@@ -7,7 +7,7 @@ Loop Engineering helps an AI work through a task, check the result, and revise w
 Add this GitHub repository as a plugin marketplace. If you're installing from a ZIP, use the absolute path of the extracted folder as the marketplace source.
 
 ```text
-codex plugin marketplace add konkanshenonikk-lab/LoopChat
+codex plugin marketplace add konkanshenonikk-lab/RVELoop
 codex plugin add loop-engineering@loop-engineering-local
 ```
 
@@ -18,7 +18,7 @@ Open a new Codex session, run `/skills`, and select **Loop Engineering** for you
 Use the same GitHub repository or extracted folder as the marketplace source.
 
 ```text
-claude plugin marketplace add konkanshenonikk-lab/LoopChat
+claude plugin marketplace add konkanshenonikk-lab/RVELoop
 claude plugin install loop-engineering@loop-engineering-local
 ```
 
@@ -26,9 +26,33 @@ Open a new session and run `/loop-engineering:loop-engineering <task>`. For one 
 
 For a project setup, copy [AGENTS.md](AGENTS.md) for Codex or [CLAUDE.md](project-instructions/CLAUDE.md) for Claude Code. Put that file and `LOOP_PROTOCOL.md` at the project root.
 
-## Use it in other agents
+## Install in OpenCode
 
-- **Other agents:** Import `skills/loop-engineering` where Agent Skills are supported. Agents that read an `AGENTS.md` file can use the included file alongside `LOOP_PROTOCOL.md`. For Cursor, use the protocol as a project rule. The `.cursorrules` file is included for setups that read it.
+1. Clone this repository or download its ZIP.
+2. Copy [`skills/loop-engineering`](skills/loop-engineering) into `.opencode/skills/` in the project you want to work on. The skill file should be at `.opencode/skills/loop-engineering/SKILL.md`.
+3. Open OpenCode in that project and enter `@loop-engineering Implement this change and verify the result.`
+
+OpenCode also reads `.agents/skills/` if you share skills with another agent in the same project. [OpenCode skill setup](https://opencode.ai/docs/skills/)
+
+## Install in other agents
+
+Copy the whole [`skills/loop-engineering`](skills/loop-engineering) folder into your project's skill directory. Start a new session or reload skills in your agent, then ask it to use `loop-engineering`.
+
+| Agent | Project skill directory |
+| --- | --- |
+| Gemini CLI | `.gemini/skills/` or `.agents/skills/` · [Setup](https://geminicli.com/docs/cli/skills/) |
+| GitHub Copilot CLI | `.github/skills/` or `.agents/skills/` · [Setup](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| GitHub Copilot in VS Code | `.github/skills/` · [Setup](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) |
+| Grok Build (formerly Cursor) | `.agents/skills/` for the Agents Window or `.grok/skills/` for the Terminal UI · [Setup](https://cursor.com/docs/context/skills) |
+| Devin Local | `.devin/skills/` or `.agents/skills/` · [Setup](https://docs.devin.ai/desktop/devin-local/customizations) |
+| Amp | `.agents/skills/` · [Setup](https://ampcode.com/docs/customize/skills) |
+| Kilo Code | `.agents/skills/` · [Setup](https://kilo.ai/docs/customize/skills) |
+| Cline | `.cline/skills/` · [Setup](https://docs.cline.bot/customization/skills) |
+| Kiro | `.kiro/skills/` · [Setup](https://kiro.dev/docs/skills/) |
+
+For agents that read project instructions, copy [`AGENTS.md`](AGENTS.md) and [`LOOP_PROTOCOL.md`](LOOP_PROTOCOL.md) to the project root. This repository also includes [`.cursorrules`](.cursorrules) for Cursor setups that read it.
+
+For UI work, you can load a design skill such as UI/UX Studio alongside Loop Engineering. The design skill guides the interface work, and Loop Engineering guides how the agent checks the result.
 
 The protocol defaults to **AUTO**. It uses one work-and-check cycle for simple tasks and up to five for complex tasks. You can ask for **LITE** or **HARDCORE** explicitly. The cycle runs inside the active task.
 

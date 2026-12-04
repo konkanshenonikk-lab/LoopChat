@@ -28,7 +28,6 @@ For a project setup, copy [AGENTS.md](AGENTS.md) for Codex or [CLAUDE.md](projec
 
 ## Use it in other agents
 
-- **Other AI chats:** Paste [LOOP_PROTOCOL.md](LOOP_PROTOCOL.md) into the client’s instruction field or before your task. The client guides the cycle within its available capabilities.
 - **Other agents:** Import `skills/loop-engineering` where Agent Skills are supported. Agents that read an `AGENTS.md` file can use the included file alongside `LOOP_PROTOCOL.md`. For Cursor, use the protocol as a project rule. The `.cursorrules` file is included for setups that read it.
 
 The protocol defaults to **AUTO**. It uses one work-and-check cycle for simple tasks and up to five for complex tasks. You can ask for **LITE** or **HARDCORE** explicitly. The cycle runs inside the active task.
